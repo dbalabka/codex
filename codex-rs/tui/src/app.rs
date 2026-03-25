@@ -3706,7 +3706,11 @@ impl App {
                     .await
                 {
                     Ok(()) => {
-                        let status = if service_tier.is_some() { "on" } else { "off" };
+                        let status = if matches!(service_tier, Some(ServiceTier::Fast)) {
+                            "on"
+                        } else {
+                            "off"
+                        };
                         let mut message = format!("Fast mode set to {status}");
                         if let Some(profile) = profile {
                             message.push_str(" for ");
